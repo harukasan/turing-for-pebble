@@ -2,6 +2,8 @@
 
 A local reaction-diffusion pattern explorer and Emery watchface sharing one fixed-point C core, with the Gray–Scott model and, in its 16-bit Q15 modes, the FitzHugh–Nagumo model for Turing stripes and spots and rotating spirals. The watchface's pattern, palette, and clock are set from the Pebble app through a settings page with a live preview of the face.
 
+Web demo: <https://harukasan.github.io/turing-for-pebble/>
+
 ```sh
 mise trust
 mise install

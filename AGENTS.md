@@ -4,9 +4,9 @@ This repository is a local reaction-diffusion experiment (Gray–Scott and FitzH
 
 ## Working rules
 
-- Do not push commits or create, edit, comment on, or merge pull requests without the user's explicit approval for that specific action. Local commits are allowed when the user requests them. Do not add a `Codex-Session:` commit trailer. Keep `Co-Authored-By` only when co-authoring a commit.
+- Do not push commits or create, edit, comment on, or merge pull requests without the user's explicit approval for that specific action. Local commits are allowed when the user requests them. Do not add a `Codex-Session:` or `Claude-Session:` commit trailer, and do not put session URLs in pull request descriptions. Keep `Co-Authored-By` only when co-authoring a commit.
 - Do not use semicolons in English or Japanese prose. Semicolons in code are fine.
-- Preserve the local-only scope. The watch settings page is embedded in the phone script and needs no hosting. Do not deploy the Web demo or host the settings page unless the user explicitly changes that scope.
+- The only deployment is the standalone Web demo on GitHub Pages, built by `.github/workflows/pages.yml` from `main`. The watch settings page is embedded in the phone script and needs no hosting. Do not add other deployments or host the settings page unless the user explicitly asks. The workflow does not run Emscripten, so commit the rebuilt `public/wasm/rd.wasm` with any core change that reaches `main`.
 - Before changing generated files, identify their source and regeneration command. Keep reports tied to the exact build and observation that produced them.
 - Do not treat emulator timing or heap observations as physical-device acceptance evidence. The measured acceptance status is in [docs/validation.md](docs/validation.md).
 
@@ -30,6 +30,7 @@ This repository is a local reaction-diffusion experiment (Gray–Scott and FitzH
 | `tests/`, `scripts/`                           | Core, adapter, numerical comparison, and build checks     |
 | `public/reports/`                              | Generated images and build or emulator measurements       |
 | `docs/`                                        | Detailed design, setup, validation, and numerical results |
+| `.github/workflows/pages.yml`                  | GitHub Pages build and deployment of the Web demo         |
 
 The C core has one configuration, the watch's 120 × 136 grid with one Q15 word per species, shown with interpolated rendering. The Web offers it as Wasm and a Float32 reference on the same grid. Two models are offered in both engines, Gray–Scott and FitzHugh–Nagumo (presets `fhn-stripes`, `fhn-hex`, and `fhn-spiral`). Engine, model, and preset switching reset to the same seed. Both engines show the digital clock or, with the analog face, sweeping hands that the pattern avoids (the face setting on the watch). The Float32 implementation is a reference, not a Pebble build. Presets have stable ids in `lib/presets.ts`, which the report scripts read through `scripts/list-presets.mjs`. See [docs/behavior.md](docs/behavior.md) and [docs/float-precision.md](docs/float-precision.md).
 
